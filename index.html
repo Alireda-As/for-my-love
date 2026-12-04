@@ -1,220 +1,275 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>For my princess ♡</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1f5">
+  <title>For My Princess ♡</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
+  <div id="petals" aria-hidden="true"></div>
+  <div id="fireflies" aria-hidden="true"></div>
+  <div id="butterflies" aria-hidden="true"></div>
 
-    <!-- خلفية الورود المتساقطة -->
-    <div id="petals"></div>
+  <button id="musicBtn" class="music-btn" type="button">♫ تشغيل الموسيقى</button>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="تبديل أجواء الحديقة">🌙 ليل / نهار</button>
 
-    <!-- زر الموسيقى -->
-    <button id="musicBtn" class="music-btn">
-        ♫ تشغيل الموسيقى
-    </button>
+  <main>
+    <section class="hero panel" id="home">
+      <p class="small-title">A LITTLE WORLD MADE FOR YOU</p>
+      <h1>For You, My Love ♡</h1>
+      <p class="intro">هناك أشياء جميلة كثيرة في هذا العالم...<br>لكنني أردت أن أصنع لكِ عالماً صغيراً مليئاً بالورد.</p>
+      <div class="hero-flowers">🌹 🌸 🌷 🌺</div>
+      <button id="enterBtn" class="main-btn" type="button">أدخلي إلى قلبي ♡</button>
+    </section>
 
-    <!-- الصفحة الرئيسية -->
-    <main>
+    <nav class="garden-nav panel" aria-label="أقسام الحديقة">
+      <a href="#garden">🌷 الحديقة</a>
+      <a href="#loveCounter">❤️ عداد الحب</a>
+      <a href="#poemFountain">📜 نافورة الأشعار</a>
+      <a href="#messageSection">💌 الرسالة</a>
+      <button id="heartRainBtn" type="button">💗 مطر القلوب</button>
+      <button id="fireflyBtn" type="button">✨ بريق قلبي</button>
+      <button id="butterflyBtn" type="button">🦋 الفراشات</button>
+      <button id="wishBtn" type="button">⛲ أمنية عشوائية</button>
+      <button id="letterBtn" type="button">💌 صندوق الرسائل</button>
+      <button id="secretHintBtn" type="button">🔐 اكتشفي السر</button>
+      <button id="adminOpenBtn" type="button" class="admin-entry">⚙️ لوحة المالك</button>
+    </nav>
 
-        <section class="hero">
+    <section id="garden" class="section panel">
+      <h2>حديقة صغيرة لكِ وحدكِ 🌷</h2>
+      <p class="garden-description">كل هذه الورود لكِ، وكل واحدة منها تحمل شيئاً جميلاً. المسِي الزهور لتكتشفي مفاجآتها.</p>
+      <div class="garden-stats">
+        <span>🌱 زهور الحديقة: <strong id="flowerCount">12</strong></span>
+        <span>💗 القلوب التي وجدتها: <strong id="heartCount">0</strong>/3</span>
+      </div>
+      <div class="flowers-grid" id="flowersGrid">
+        <button class="flower" type="button" data-message="أميرتي، لكِ في القلب مكان لا يشبهه مكان.">🌹<span>أميرتي</span></button>
+        <button class="flower" type="button" data-message="اسولتي، وجودكِ يجعل التفاصيل الصغيرة أجمل.">🌷<span>اسولتي</span></button>
+        <button class="flower" type="button" data-message="أسول، لكِ من الودّ أجمله.">🌸<span>أسول</span></button>
+        <button class="flower" type="button" data-message="لغزي الغامض، وما أجمل أن يبقى فيكِ شيء يدهشني.">💐<span>لغزي الغامض</span></button>
+        <button class="flower" type="button" data-message="زهرتي الجميلة، أتمنى أن تبقى أيامكِ مزهرة.">🌺<span>زهرتي الجميلة</span></button>
+        <button class="flower" type="button" data-message="رفيقة دربي، لعلّ دروبنا تبقى عامرة بالمودة.">🌼<span>رفيقة دربي</span></button>
+        <button class="flower" type="button" data-message="دلالي، لكِ في القلب محبة لا تختصرها الكلمات.">🪷<span>دلالي</span></button>
+        <button class="flower" type="button" data-message="شمسي، حضوركِ يضيء أبسط الأيام.">🌻<span>شمسي</span></button>
+        <button class="flower" type="button" data-message="عزيزتي، لكِ تقدير ومودة في كل حين.">🪻<span>عزيزتي</span></button>
+        <button class="flower" type="button" data-message="روحي، أسأل الله أن تبقى أيامكِ مطمئنة.">🌹<span>روحي</span></button>
+        <button class="flower" type="button" data-message="جميلتي، أتمنى لكِ فرحاً لا ينقطع.">🌷<span>جميلتي</span></button>
+        <button class="flower" type="button" data-message="كل الحب لكِ، اليوم وكل يوم.">💗<span>كل الحب لكِ</span></button>
+      </div>
+      <div class="inline-result" id="flowerResult" aria-live="polite">المسي زهرة لتظهر لكِ رسالتها ♡</div>
+      <button id="growFlowerBtn" class="soft-btn" type="button">🌱 ازرعي زهرة جديدة</button>
+    </section>
 
-            <p class="small-title">
-                A LITTLE WORLD MADE FOR YOU
-            </p>
+    <section id="loveCounter" class="section panel">
+      <p class="eyebrow">EVERY MOMENT COUNTS</p>
+      <h2>عداد الحب ♡</h2>
+      <p class="garden-description">منذ 18 أيار 2026، وكل لحظة تضيف إلى حكايتنا.</p>
+      <div class="counter-grid">
+        <div class="counter-cell"><strong id="days">0</strong><span>يوماً</span></div>
+        <div class="counter-cell"><strong id="hours">00</strong><span>ساعة</span></div>
+        <div class="counter-cell"><strong id="minutes">00</strong><span>دقيقة</span></div>
+        <div class="counter-cell"><strong id="seconds">00</strong><span>ثانية</span></div>
+      </div>
+      <p class="counter-footnote">بدأ العدّ في 18/05/2026 ❤️</p>
+    </section>
 
-            <h1>For You, My Love ♡</h1>
+    <section id="poemFountain" class="section panel">
+      <h2>نافورة الأشعار 📜</h2>
+      <p class="garden-description">كل قصيدة هنا نافذة صغيرة إلى ما في القلب.</p>
+      <div class="fountain-art">⛲</div>
+      <article id="poemDisplay" class="poem-card">
+        <h3 id="poemTitle">قصيدة تنتظر أن تُكتب</h3>
+        <p id="poemContent">ستظهر هنا الأشعار التي تضيفها من لوحة المالك.</p>
+      </article>
+      <div class="button-row">
+        <button id="nextPoemBtn" class="main-btn" type="button">قصيدة أخرى ♡</button>
+        <button id="randomWishBtn" class="soft-btn" type="button">أمنية من النافورة ✨</button>
+      </div>
+      <p id="poemStatus" class="status-text" aria-live="polite">جارٍ تجهيز النافورة...</p>
+    </section>
 
-            <p class="intro">
-                هناك أشياء جميلة كثيرة في هذا العالم...
-                <br>
-                لكنني أردت أن أصنع لكِ عالماً صغيراً
-                مليئاً بالورد.
-            </p>
+    <section id="messageSection" class="section panel">
+      <h2>هناك شيء أريد أن أقوله لكِ... 💌</h2>
+      <p>هل تفتحين رسالتكِ؟</p>
+      <button id="messageBtn" class="main-btn" type="button">افتحي رسالتكِ ♡</button>
+      <div id="message" class="hidden-message">
+        أحبُّكِ...
+        <br><br>
+        أحبُّكِ حبّاً لا يُحيطُ بوصفِهِ<br>
+        لسانٌ، ولا تكفي لشرحِهِ أشعاري<br><br>
+        إذا غبتِ، ظلَّ القلبُ يذكرُ عهدَنا<br>
+        ويحملُ طيفَ الودِّ بينَ أفكاري<br><br>
+        وإنّي أراكِ العمرَ لا بعضَ لحظةٍ<br>
+        وأرجو بقاءَ الوصلِ رغمَ مساري<br><br>
+        فما الحبُّ إلا أن أراكِ سعادتي<br>
+        وأن يستريحَ القلبُ عندَ قرارِكِ
+      </div>
+    </section>
 
-            <div class="hero-flowers">
-                🌹 🌸 🌷 🌺
-            </div>
+    <section id="secretSection" class="section panel">
+      <h2>سرّ صغير مخبّأ في الحديقة 🔐</h2>
+      <p id="secretText">اجمعي ثلاث قلوب مخفية بين الزهور لتفتحي الرسالة السرية.</p>
+      <div id="secretMessage" class="secret-message hidden">وجدتِ الطريق إلى سرّي... وجودكِ في حياتي هدية أقدّرها، وأتمنى أن تبقى أيامكِ مليئة بالطمأنينة والفرح. ♡</div>
+    </section>
 
-            <button id="enterBtn" class="main-btn">
-            أدخلي الى قلبي ♡
-            </button>  
+    <section id="letterBox" class="section panel">
+      <h2>صندوق الرسائل 💌</h2>
+      <p class="garden-description">رسالة صغيرة في كل مرة.</p>
+      <div id="letterDisplay" class="letter-display">اضغطي الزر لتفتحي رسالة ♡</div>
+      <button id="newLetterBtn" class="soft-btn" type="button">افتحي رسالة جديدة</button>
+    </section>
 
-        </section>
+    <footer>صُنعت هذه الحديقة بحبّ، لتكون لكِ وحدكِ ♡</footer>
+  </main>
 
-        <!-- حديقة الورود -->
-        <section id="garden">
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-            <h2>حديقة صغيرة لكِ وحدكِ 🌷</h2>
+  <!-- نافذة دخول المالك -->
+  <dialog id="adminDialog" class="admin-dialog">
+    <form id="adminLoginForm" class="admin-card">
+      <button type="button" class="dialog-close" data-close="adminDialog" aria-label="إغلاق">×</button>
+      <p class="eyebrow">PRIVATE GARDEN ACCESS</p>
+      <h2>دخول المالك 🔐</h2>
+      <label for="adminEmail">البريد الإلكتروني</label>
+      <input id="adminEmail" type="email" autocomplete="username" required>
+      <label for="adminPassword">كلمة المرور</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" required>
+      <button class="main-btn full-btn" type="submit">تسجيل الدخول</button>
+      <p id="loginStatus" class="status-text" aria-live="polite"></p>
+    </form>
+  </dialog>
 
-            <p class="garden-description">
-                كل هذه الورود لكِ، وكل واحدة منها
-                تحمل شيئاً جميلاً.
-            </p>
+  <!-- لوحة إدارة الأشعار -->
+  <dialog id="adminDialogPanel" class="admin-dialog wide-dialog">
+    <div class="admin-card">
+      <button type="button" class="dialog-close" data-close="adminDialogPanel" aria-label="إغلاق">×</button>
+      <div class="admin-heading">
+        <div><p class="eyebrow">OWNER CONTROL PANEL</p><h2>إدارة نافورة الأشعار</h2></div>
+        <button id="logoutBtn" class="soft-btn" type="button">تسجيل الخروج</button>
+      </div>
+      <form id="poemForm" class="poem-form">
+        <input type="hidden" id="poemId">
+        <label for="poemTitleInput">عنوان القصيدة</label>
+        <input id="poemTitleInput" type="text" maxlength="120" required placeholder="عنوان القصيدة">
+        <label for="poemContentInput">نص القصيدة</label>
+        <textarea id="poemContentInput" rows="7" required placeholder="اكتب أبيات القصيدة هنا..."></textarea>
+        <div class="admin-options">
+          <label class="check-label"><input id="poemPublished" type="checkbox" checked> منشورة للزائرة</label>
+          <label for="poemOrder">ترتيب الظهور</label>
+          <input id="poemOrder" type="number" value="0">
+        </div>
+        <div class="button-row">
+          <button class="main-btn" type="submit" id="savePoemBtn">حفظ القصيدة</button>
+          <button class="soft-btn" type="button" id="resetPoemFormBtn">قصيدة جديدة</button>
+        </div>
+        <p id="adminStatus" class="status-text" aria-live="polite"></p>
+      </form>
+      <h3>القصائد المحفوظة</h3>
+      <div id="adminPoemList" class="admin-poem-list"></div>
+    </div>
+    <!-- إدارة الحديقة بالكامل - إضافة جديدة دون حذف القديم -->
+<hr class="admin-divider">
 
-            <div class="flowers-grid">
+<div class="admin-heading">
+  <div>
+    <p class="eyebrow">GARDEN CUSTOMIZATION</p>
+    <h2>إدارة الحديقة بالكامل 🌷</h2>
+  </div>
+</div>
 
-                <div class="flower">🌹<span>أميرتي</span></div>
-                <div class="flower">🌷<span>اسولتي</span></div>
-                <div class="flower">🌸<span>أسول</span></div>
-                <div class="flower">💐<span>لغزي الغامض</span></div>
-                <div class="flower">🌺<span>زهرتي الجميلة</span></div>
-                <div class="flower">🌼<span>رفيقة دربي</span></div>
-                <div class="flower">🪷<span>دلالي</span></div>
-                <div class="flower">🌻<span>شمسي</span></div>
-                <div class="flower">🪻<span>عزيزتي</span></div>
-                <div class="flower">🌹<span>روحي</span></div>
-                <div class="flower">🌷<span>جميلتي</span></div>
-                <div class="flower">💗<span>كل الحب لكِ</span></div>
+<!-- إدارة الورود -->
+<section class="admin-section">
+  <h3>🌷 إدارة ورود الحديقة</h3>
+  <form id="flowerAdminForm">
+    <input type="hidden" id="editFlowerId">
 
-            </div>
+    <label for="adminFlowerIcon">رمز الوردة</label>
+    <input id="adminFlowerIcon" type="text" maxlength="10" placeholder="🌹" required>
 
-        </section>
+    <label for="adminFlowerName">اسم الوردة</label>
+    <input id="adminFlowerName" type="text" maxlength="60" placeholder="اسم الوردة" required>
 
-        <!-- الرسالة السرية -->
-        <section class="message-section">
+    <label for="adminFlowerMessage">رسالة الوردة</label>
+    <textarea id="adminFlowerMessage" rows="3" placeholder="اكتب الرسالة التي تظهر عند لمس الوردة..." required></textarea>
 
-            <h2>هناك شيء أريد أن أقوله لكِ... 💌</h2>
+    <div class="button-row">
+      <button class="main-btn" type="submit">حفظ الوردة</button>
+      <button class="soft-btn" type="button" id="resetFlowerForm">وردة جديدة</button>
+    </div>
+  </form>
+  <div id="adminFlowerList" class="admin-poem-list"></div>
+</section>
 
-            <p>هل تفتحين رسالتكِ؟</p>
+<!-- إدارة الرسائل -->
+<section class="admin-section">
+  <h3>💌 إدارة الرسائل</h3>
+  <form id="messageAdminForm">
+    <input type="hidden" id="editMessageId">
 
-            <button id="messageBtn" class="main-btn">
-                افتحي رسالتكِ ♡
-            </button>
+    <label for="adminMessageText">نص الرسالة</label>
+    <textarea id="adminMessageText" rows="4" required placeholder="اكتب رسالة جديدة..."></textarea>
 
-            <div id="message" class="hidden-message">
-               أحبُّكِ...
-أحبُّكِ حبّاً لا يُحيطُ بوصفِهِ
-لسانٌ، ولا تكفي لشرحِهِ أشعاري
-إذا غبتِ، ظلَّ القلبُ يذكرُ عهدَنا
-ويحملُ طيفَ الودِّ بينَ أفكاري
-وإنّي أراكِ العمرَ لا بعضَ لحظةٍ
-وأرجو بقاءَ الوصلِ رغمَ مساري
-فما الحبُّ إلا أن أراكِ سعادتي
-وأن يستريحَ القلبُ عندَ قرارِكِ
-,            </div>
+    <button class="main-btn full-btn" type="submit">إضافة / حفظ الرسالة</button>
+    <button class="soft-btn full-btn" type="button" id="resetMessageForm">رسالة جديدة</button>
+  </form>
+  <div id="adminMessageList" class="admin-poem-list"></div>
+</section>
 
-        </section>
+<!-- إدارة الأمنيات -->
+<section class="admin-section">
+  <h3>✨ إدارة الأمنيات</h3>
+  <form id="wishAdminForm">
+    <input type="hidden" id="editWishId">
 
-        <footer>
-            صُنعت هذه الحديقة بحبّ، لتكون لكِ وحدكِ ♡
-        </footer>
+    <label for="adminWishText">نص الأمنية</label>
+    <textarea id="adminWishText" rows="3" required placeholder="اكتب أمنية جميلة..."></textarea>
 
-    </main>
+    <button class="main-btn full-btn" type="submit">إضافة / حفظ الأمنية</button>
+    <button class="soft-btn full-btn" type="button" id="resetWishForm">أمنية جديدة</button>
+  </form>
+  <div id="adminWishList" class="admin-poem-list"></div>
+</section>
 
-    <script src="script.js"></script>
+<!-- إدارة السر -->
+<section class="admin-section">
+  <h3>🔐 إدارة اكتشفي السر</h3>
 
+  <label for="adminSecretHint">التلميح</label>
+  <textarea id="adminSecretHint" rows="3" placeholder="النص الذي يظهر قبل اكتشاف السر"></textarea>
+
+  <label for="adminSecretMessage">الرسالة السرية</label>
+  <textarea id="adminSecretMessage" rows="4" placeholder="المفاجأة التي تظهر بعد جمع القلوب"></textarea>
+
+  <label for="adminRequiredHearts">عدد القلوب المطلوبة</label>
+  <input id="adminRequiredHearts" type="number" min="1" max="30" value="3">
+
+  <button class="main-btn full-btn" type="button" id="saveSecretSettings">حفظ إعدادات السر</button>
+</section>
+
+<!-- إعدادات اليراعات -->
+<section class="admin-section">
+  <h3>✨ إعدادات اليراعات والبريق</h3>
+
+  <label for="adminFireflyCount">عدد اليراعات</label>
+  <input id="adminFireflyCount" type="number" min="1" max="100" value="24">
+
+  <label for="adminFireflySpeed">سرعة الحركة (بالثواني)</label>
+  <input id="adminFireflySpeed" type="number" min="1" max="20" value="3">
+
+  <label for="adminFireflyGlow">قوة البريق</label>
+  <input id="adminFireflyGlow" type="range" min="1" max="20" value="12">
+
+  <button class="main-btn full-btn" type="button" id="saveFireflySettings">حفظ إعدادات اليراعات</button>
+</section>
+
+<p id="gardenAdminStatus" class="status-text" aria-live="polite"></p>
+<!-- نهاية الإضافات الجديدة -->
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
-=======
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>For My Love ♡</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-    <!-- خلفية الورود المتساقطة -->
-    <div id="petals"></div>
-
-    <!-- زر الموسيقى -->
-    <button id="musicBtn" class="music-btn">
-        ♫ تشغيل الموسيقى
-    </button>
-
-    <!-- الصفحة الرئيسية -->
-    <main>
-
-        <section class="hero">
-
-            <p class="small-title">
-                A LITTLE WORLD MADE FOR YOU
-            </p>
-
-            <h1>For You, My Love ♡</h1>
-
-            <p class="intro">
-                هناك أشياء جميلة كثيرة في هذا العالم...
-                <br>
-                لكنني أردت أن أصنع لكِ عالماً صغيراً
-                مليئاً بالورد.
-            </p>
-
-            <div class="hero-flowers">
-                🌹 🌸 🌷 🌺
-            </div>
-
-            <button id="enterBtn" class="main-btn">
-                ادخلي إلى حديقة الورد ♡
-            </button>
-
-        </section>
-
-        <!-- حديقة الورود -->
-        <section id="garden">
-
-            <h2>حديقة صغيرة لكِ وحدكِ 🌷</h2>
-
-            <p class="garden-description">
-                كل هذه الورود لكِ، وكل واحدة منها
-                تحمل شيئاً جميلاً.
-            </p>
-
-            <div class="flowers-grid">
-
-                <div class="flower">🌹<span>وردة حمراء</span></div>
-                <div class="flower">🌷<span>توليب وردي</span></div>
-                <div class="flower">🌸<span>أزهار الكرز</span></div>
-                <div class="flower">💐<span>باقة حب</span></div>
-                <div class="flower">🌺<span>زهرة جميلة</span></div>
-                <div class="flower">🌼<span>زهرة مشرقة</span></div>
-                <div class="flower">🪷<span>زهرة اللوتس</span></div>
-                <div class="flower">🌻<span>عباد الشمس</span></div>
-                <div class="flower">🪻<span>زهور بنفسجية</span></div>
-                <div class="flower">🌹<span>وردة أخرى لكِ</span></div>
-                <div class="flower">🌷<span>زهرة من قلبي</span></div>
-                <div class="flower">💗<span>كل الحب لكِ</span></div>
-
-            </div>
-
-        </section>
-
-        <!-- الرسالة السرية -->
-        <section class="message-section">
-
-            <h2>هناك شيء أريد أن أقوله لكِ... 💌</h2>
-
-            <p>هل تفتحين رسالتكِ؟</p>
-
-            <button id="messageBtn" class="main-btn">
-                افتحي رسالتكِ ♡
-            </button>
-
-            <div id="message" class="hidden-message">
-                ستُكتب رسالتكِ الخاصة هنا... ❤️
-            </div>
-
-        </section>
-
-        <footer>
-            صُنعت هذه الحديقة بحبّ، لتكون لكِ وحدكِ ♡
-        </footer>
-
-    </main>
-
-    <script src="script.js"></script>
-
-</body>
->>>>>>> a2b8fd8f679728ee629c06dfb38918c2f0899c5d
 </html>

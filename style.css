@@ -1,662 +1,996 @@
-<<<<<<< HEAD
-/* إعدادات الموقع الأساسية */
+/* تنسيق الحديقة الرومانسية - نسخة نظيفة بلا تعارضات Git */
+
+:root {
+  --ink: #71364b;
+  --deep: #a83d61;
+  --rose: #d66d91;
+  --muted: #986477;
+  --paper: #ffffffdf;
+  --line: #f2cad7;
+  --shadow: 0 15px 40px #a83d6118;
+}
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-
-    font-family: Tahoma, Arial, sans-serif;
-
-    color: #71364b;
-
-    background:
-        radial-gradient(circle at 10% 10%, #ffe1eb, transparent 30%),
-        radial-gradient(circle at 90% 30%, #fce3ec, transparent 30%),
-        linear-gradient(145deg, #fff9fb, #ffeef3, #fff8fa);
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Tahoma, Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #ffe1eb, transparent 30%),
+    radial-gradient(circle at 90% 30%, #fce3ec, transparent 30%),
+    linear-gradient(145deg, #fff9fb, #ffeef3, #fff8fa);
+  transition: background .5s, color .5s;
 }
 
-/* الورود المتساقطة */
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #d66d91;
+  outline-offset: 3px;
+}
+
+#petals,
+#fireflies,
+#butterflies {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
 
 #petals {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 5;
+  z-index: 1;
+}
+
+#fireflies,
+#butterflies {
+  z-index: 3;
+  opacity: 0;
+  transition: opacity .5s;
+}
+
+#fireflies.active,
+#butterflies.active {
+  opacity: 1;
 }
 
 .petal {
-    position: absolute;
-    top: -10vh;
-
-    animation: falling linear infinite;
-
-    opacity: 0.8;
+  position: absolute;
+  top: -10vh;
+  animation: falling linear infinite;
+  opacity: .8;
 }
 
 @keyframes falling {
-
-    to {
-        transform:
-            translateY(115vh)
-            translateX(var(--drift))
-            rotate(600deg);
-    }
-
+  to {
+    transform: translateY(115vh) translateX(var(--drift)) rotate(600deg);
+  }
 }
-
-/* المحتوى الرئيسي */
 
 main {
-    position: relative;
-    z-index: 2;
-
-    width: 92%;
-    max-width: 900px;
-
-    margin: auto;
-    padding: 70px 0;
+  position: relative;
+  z-index: 2;
+  width: min(92%, 920px);
+  margin: auto;
+  padding: 78px 0 35px;
 }
 
-/* الشاشة الافتتاحية */
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
 
 .hero {
-    text-align: center;
-
-    padding: 45px 20px;
-
-    border: 1px solid #f4cad7;
-    border-radius: 30px;
-
-    background: #ffffffc9;
-
-    box-shadow:
-        0 18px 55px #a83d6115;
+  text-align: center;
+  padding: 48px 20px;
+  border-radius: 30px;
 }
 
-.small-title {
-    color: #bd6683;
-    letter-spacing: 2px;
-    font-size: 12px;
-    font-weight: bold;
+.small-title,
+.eyebrow {
+  color: #bd6683;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: bold;
 }
 
 h1 {
-    color: #a83d61;
+  color: var(--deep);
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 8vw, 60px);
+  direction: ltr;
+  margin: 18px 0;
+}
 
-    font-family: Georgia, serif;
-
-    font-size: clamp(34px, 8vw, 60px);
-
-    direction: ltr;
+h2 {
+  color: var(--deep);
+  margin-top: 0;
 }
 
 .intro {
-    font-size: 18px;
-    line-height: 2;
+  font-size: 18px;
+  line-height: 2;
 }
 
 .hero-flowers {
-    font-size: 42px;
-    margin: 25px 0;
+  font-size: 42px;
+  margin: 25px 0;
 }
 
-/* الأزرار */
-
-button {
-    cursor: pointer;
-    border: none;
-
-    transition: 0.3s;
-}
-
-.main-btn {
-    padding: 15px 27px;
-
-    border-radius: 50px;
-
-    color: white;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    background: linear-gradient(
-        135deg,
-        #d66d91,
-        #ad4167
-    );
-
-    box-shadow:
-        0 9px 22px #b84d7438;
-}
-
-.main-btn:hover {
-    transform: scale(1.06);
-    box-shadow: 0 12px 25px #b84d7455;
-}
-
-/* زر الموسيقى */
-
-.music-btn {
-    position: fixed;
-
-    top: 15px;
-    left: 15px;
-
-    z-index: 10;
-
-    padding: 12px 17px;
-
-    border-radius: 30px;
-
-    background: #d66d91;
-    color: white;
-
-    font-size: 13px;
-}
-
-/* قسم حديقة الورود */
-
-#garden {
-    margin-top: 55px;
-    text-align: center;
-}
-
-#garden h2 {
-    color: #a83d61;
-    font-size: 30px;
-}
-
-.garden-description {
-    line-height: 2;
-    color: #986477;
-}
-
-.flowers-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 14px;
-
-    margin-top: 25px;
-}
-
-.flower {
-    min-height: 125px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 8px;
-
-    border-radius: 22px;
-
-    border: 1px solid #f3d2dc;
-
-    background: linear-gradient(
-        145deg,
-        white,
-        #fff1f5
-    );
-
-    box-shadow:
-        0 8px 22px #9d456015;
-
-    font-size: 43px;
-
-    animation: floating 4s ease-in-out infinite;
-}
-
-.flower:nth-child(even) {
-    animation-delay: -2s;
-}
-
-.flower span {
-    font-size: 12px;
-    color: #a35b74;
-}
-
-@keyframes floating {
-
-    50% {
-        transform: translateY(-6px);
-    }
-
-}
-
-/* قسم الرسالة */
-
-.message-section {
-    margin-top: 45px;
-
-    padding: 35px 20px;
-
-    text-align: center;
-
-    border-radius: 28px;
-
-    border: 1px solid #f2cad7;
-
-    background: #ffffffd9;
-
-    box-shadow:
-        0 15px 40px #a83d6112;
-}
-
-.message-section h2 {
-    color: #a83d61;
-}
-
-.hidden-message {
-    display: none;
-
-    margin-top: 25px;
-
-    color: #8e3f5c;
-
-    font-size: 20px;
-
-    line-height: 2.2;
-}
-
-.hidden-message.show {
-    display: block;
-    animation: appear 1s ease;
-}
-
-@keyframes appear {
-
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-}
-
-/* أسفل الموقع */
-
-footer {
-    text-align: center;
-
-    margin-top: 30px;
-
-    color: #b06a83;
-    font-size: 13px;
-}
-
-/* الهاتف */
-
-@media (max-width: 560px) {
-
-    main {
-        padding-top: 65px;
-    }
-
-    .flowers-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .flower {
-        min-height: 110px;
-    }
-
-    .hero {
-        padding: 35px 15px;
-    }
-
-    .intro {
-        font-size: 16px;
-    }
-
-=======
-/* إعدادات الموقع الأساسية */
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-
-    font-family: Tahoma, Arial, sans-serif;
-
-    color: #71364b;
-
-    background:
-        radial-gradient(circle at 10% 10%, #ffe1eb, transparent 30%),
-        radial-gradient(circle at 90% 30%, #fce3ec, transparent 30%),
-        linear-gradient(145deg, #fff9fb, #ffeef3, #fff8fa);
-}
-
-/* الورود المتساقطة */
-
-#petals {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 5;
-}
-
-.petal {
-    position: absolute;
-    top: -10vh;
-
-    animation: falling linear infinite;
-
-    opacity: 0.8;
-}
-
-@keyframes falling {
-
-    to {
-        transform:
-            translateY(115vh)
-            translateX(var(--drift))
-            rotate(600deg);
-    }
-
-}
-
-/* المحتوى الرئيسي */
-
-main {
-    position: relative;
-    z-index: 2;
-
-    width: 92%;
-    max-width: 900px;
-
-    margin: auto;
-    padding: 70px 0;
-}
-
-/* الشاشة الافتتاحية */
-
-.hero {
-    text-align: center;
-
-    padding: 45px 20px;
-
-    border: 1px solid #f4cad7;
-    border-radius: 30px;
-
-    background: #ffffffc9;
-
-    box-shadow:
-        0 18px 55px #a83d6115;
-}
-
-.small-title {
-    color: #bd6683;
-    letter-spacing: 2px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-h1 {
-    color: #a83d61;
-
-    font-family: Georgia, serif;
-
-    font-size: clamp(34px, 8vw, 60px);
-
-    direction: ltr;
-}
-
-.intro {
-    font-size: 18px;
-    line-height: 2;
-}
-
-.hero-flowers {
-    font-size: 42px;
-    margin: 25px 0;
-}
-
-/* الأزرار */
-
-button {
-    cursor: pointer;
-    border: none;
-
-    transition: 0.3s;
+.main-btn,
+.soft-btn,
+.danger-btn {
+  border-radius: 50px;
+  padding: 12px 21px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
 }
 
 .main-btn {
-    padding: 15px 27px;
-
-    border-radius: 50px;
-
-    color: white;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    background: linear-gradient(
-        135deg,
-        #d66d91,
-        #ad4167
-    );
-
-    box-shadow:
-        0 9px 22px #b84d7438;
+  color: white;
+  background: linear-gradient(135deg, #d66d91, #ad4167);
+  box-shadow: 0 9px 22px #b84d7438;
 }
 
-.main-btn:hover {
-    transform: scale(1.06);
-    box-shadow: 0 12px 25px #b84d7455;
+.main-btn:hover,
+.soft-btn:hover,
+.danger-btn:hover {
+  transform: translateY(-2px);
 }
 
-/* زر الموسيقى */
+.soft-btn {
+  color: #984761;
+  background: #fbe3ec;
+  border: 1px solid #f0c6d5;
+}
+
+.danger-btn {
+  color: #fff;
+  background: #b94d68;
+  padding: 8px 14px;
+}
+
+.music-btn,
+.theme-btn {
+  position: fixed;
+  z-index: 12;
+  top: 14px;
+  padding: 11px 15px;
+  border-radius: 30px;
+  color: white;
+  background: #d66d91;
+  box-shadow: 0 5px 18px #9d456033;
+  font-size: 12px;
+}
 
 .music-btn {
-    position: fixed;
-
-    top: 15px;
-    left: 15px;
-
-    z-index: 10;
-
-    padding: 12px 17px;
-
-    border-radius: 30px;
-
-    background: #d66d91;
-    color: white;
-
-    font-size: 13px;
+  left: 12px;
 }
 
-/* قسم حديقة الورود */
-
-#garden {
-    margin-top: 55px;
-    text-align: center;
+.theme-btn {
+  right: 12px;
 }
 
-#garden h2 {
-    color: #a83d61;
-    font-size: 30px;
+.garden-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 14px;
+  border-radius: 22px;
+}
+
+.garden-nav a,
+.garden-nav button {
+  color: #91445f;
+  background: #fff0f5;
+  border: 1px solid #f2d1dc;
+  border-radius: 30px;
+  padding: 10px 13px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.garden-nav a:hover,
+.garden-nav button:hover {
+  background: #f9dce7;
+  transform: translateY(-2px);
+}
+
+.garden-nav .admin-entry {
+  color: #76506a;
+  background: #f4edf3;
+}
+
+.section {
+  margin-top: 28px;
+  padding: 32px 22px;
+  border-radius: 27px;
+  text-align: center;
 }
 
 .garden-description {
-    line-height: 2;
-    color: #986477;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.garden-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .flowers-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 14px;
-
-    margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 24px;
 }
 
 .flower {
-    min-height: 125px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 8px;
-
-    border-radius: 22px;
-
-    border: 1px solid #f3d2dc;
-
-    background: linear-gradient(
-        145deg,
-        white,
-        #fff1f5
-    );
-
-    box-shadow:
-        0 8px 22px #9d456015;
-
-    font-size: 43px;
-
-    animation: floating 4s ease-in-out infinite;
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 22px;
+  border: 1px solid #f3d2dc;
+  background: linear-gradient(145deg, white, #fff1f5);
+  box-shadow: 0 8px 22px #9d456015;
+  font-size: 43px;
+  animation: floating 4s ease-in-out infinite;
 }
 
 .flower:nth-child(even) {
-    animation-delay: -2s;
+  animation-delay: -2s;
 }
 
 .flower span {
-    font-size: 12px;
-    color: #a35b74;
+  font-size: 12px;
+  color: #a35b74;
+}
+
+.flower.bloomed {
+  background: linear-gradient(145deg, #fff, #ffe0ec);
+  box-shadow: 0 0 0 3px #f8d2e1, 0 8px 24px #c55d8730;
 }
 
 @keyframes floating {
-
-    50% {
-        transform: translateY(-6px);
-    }
-
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
-/* قسم الرسالة */
-
-.message-section {
-    margin-top: 45px;
-
-    padding: 35px 20px;
-
-    text-align: center;
-
-    border-radius: 28px;
-
-    border: 1px solid #f2cad7;
-
-    background: #ffffffd9;
-
-    box-shadow:
-        0 15px 40px #a83d6112;
+.inline-result,
+.letter-display {
+  margin: 20px auto 14px;
+  padding: 16px;
+  max-width: 650px;
+  border-radius: 18px;
+  background: #fff1f6;
+  color: #8e3f5c;
+  line-height: 2;
 }
 
-.message-section h2 {
-    color: #a83d61;
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 25px auto 12px;
+  max-width: 650px;
+}
+
+.counter-cell {
+  padding: 18px 8px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff, #ffeaf1);
+  border: 1px solid #f2cedb;
+}
+
+.counter-cell strong {
+  display: block;
+  color: #ad4167;
+  font-size: clamp(24px, 5vw, 38px);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-cell span {
+  color: #986477;
+  font-size: 13px;
+}
+
+.counter-footnote,
+.status-text {
+  color: #a66a80;
+  font-size: 12px;
+}
+
+.fountain-art {
+  font-size: 52px;
+  margin: 5px;
+}
+
+.poem-card {
+  max-width: 680px;
+  margin: 18px auto;
+  padding: 23px;
+  border-radius: 22px;
+  border: 1px solid #f0cbd8;
+  background: #fff8fb;
+}
+
+.poem-card h3 {
+  color: #a83d61;
+  margin-top: 0;
+}
+
+.poem-card p {
+  white-space: pre-wrap;
+  line-height: 2.1;
+  color: #80415a;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 .hidden-message {
-    display: none;
-
-    margin-top: 25px;
-
-    color: #8e3f5c;
-
-    font-size: 20px;
-
-    line-height: 2.2;
+  display: none;
+  margin: 25px auto 0;
+  max-width: 700px;
+  color: #8e3f5c;
+  font-size: 19px;
+  line-height: 2.2;
+  white-space: normal;
 }
 
 .hidden-message.show {
-    display: block;
-    animation: appear 1s ease;
+  display: block;
+  animation: appear .8s ease;
 }
 
 @keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
 
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* أسفل الموقع */
+.secret-message {
+  margin-top: 20px;
+  padding: 20px;
+  background: #fff0f5;
+  border-radius: 18px;
+  line-height: 2;
+}
+
+.hidden {
+  display: none !important;
+}
 
 footer {
-    text-align: center;
-
-    margin-top: 30px;
-
-    color: #b06a83;
-    font-size: 13px;
+  text-align: center;
+  margin: 30px 0 10px;
+  color: #b06a83;
+  font-size: 13px;
 }
 
-/* الهاتف */
+.toast {
+  position: fixed;
+  z-index: 30;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: #873d5b;
+  color: white;
+  box-shadow: var(--shadow);
+  transition: .3s;
+  max-width: 90%;
+  text-align: center;
+}
 
-@media (max-width: 560px) {
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
 
-    main {
-        padding-top: 65px;
-    }
+.burst-item {
+  position: fixed;
+  z-index: 25;
+  pointer-events: none;
+  font-size: 25px;
+  animation: burst 1.8s ease-out forwards;
+}
 
-    .flowers-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+@keyframes burst {
+  to {
+    transform: translate(var(--x), var(--y)) rotate(260deg) scale(.3);
+    opacity: 0;
+  }
+}
 
-    .flower {
-        min-height: 110px;
-    }
+.rain-heart {
+  position: fixed;
+  z-index: 24;
+  top: -40px;
+  pointer-events: none;
+  animation: heartFall linear forwards;
+}
 
-    .hero {
-        padding: 35px 15px;
-    }
+@keyframes heartFall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: .15;
+  }
+}
 
-    .intro {
-        font-size: 16px;
-    }
+.firefly {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff7a8;
+  box-shadow: 0 0 12px 5px #fff1a8;
+  animation: glow 3s ease-in-out infinite alternate;
+}
 
->>>>>>> a2b8fd8f679728ee629c06dfb38918c2f0899c5d
+@keyframes glow {
+  to {
+    opacity: .15;
+    transform: scale(.4);
+  }
+}
+
+.butterfly {
+  position: absolute;
+  font-size: 25px;
+  animation: flutter 8s ease-in-out infinite alternate;
+}
+
+@keyframes flutter {
+  50% {
+    transform: translate(35px, -35px) rotate(12deg);
+  }
+
+  to {
+    transform: translate(-25px, 25px) rotate(-12deg);
+  }
+}
+
+/* =====================================
+   لوحة المالك القديمة
+===================================== */
+
+.admin-dialog {
+  border: 0;
+  padding: 0;
+  border-radius: 25px;
+  width: min(92vw, 440px);
+  max-width: none;
+  background: transparent;
+  color: var(--ink);
+}
+
+.wide-dialog {
+  width: min(94vw, 760px);
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.admin-dialog::backdrop {
+  background: #4b2037a8;
+  backdrop-filter: blur(5px);
+}
+
+.admin-card {
+  position: relative;
+  padding: 28px;
+  border: 1px solid #f0c9d7;
+  border-radius: 25px;
+  background: #fffafd;
+  box-shadow: 0 20px 70px #40172b35;
+}
+
+.admin-card h2 {
+  margin-bottom: 18px;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 10px;
+  left: 13px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f9e2eb;
+  color: #8d3d5a;
+  font-size: 23px;
+}
+
+.admin-card label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #85445f;
+  font-size: 13px;
+  text-align: right;
+}
+
+.admin-card input:not([type="checkbox"]),
+.admin-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #edc7d5;
+  border-radius: 12px;
+  background: white;
+  color: #71364b;
+}
+
+.admin-card textarea {
+  resize: vertical;
+  line-height: 1.9;
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.admin-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 28px;
+}
+
+.admin-heading h2 {
+  margin: 4px 0;
+}
+
+.admin-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.admin-options label {
+  margin: 0;
+}
+
+.admin-options input[type="number"] {
+  width: 90px !important;
+}
+
+.check-label {
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+}
+
+.admin-poem-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.admin-poem-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff0f5;
+}
+
+.admin-poem-row strong,
+.admin-poem-row small {
+  display: block;
+}
+
+.admin-poem-row small {
+  color: #a66a80;
+  margin-top: 4px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 7px;
+}
+
+/* =====================================
+   أقسام إدارة الحديقة الجديدة
+===================================== */
+
+.admin-divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 25px 0;
+}
+
+.admin-section {
+  margin: 25px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffafd, #fff0f5);
+  box-shadow: 0 7px 20px #a83d610b;
+  text-align: right;
+}
+
+.admin-section h3 {
+  color: var(--deep);
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.admin-section p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.admin-section form {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-section label {
+  display: block;
+  margin: 8px 0 5px;
+  color: #85445f;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.admin-section input:not([type="checkbox"]),
+.admin-section input:not([type="radio"]),
+.admin-section textarea,
+.admin-section select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #edc7d5;
+  border-radius: 12px;
+  background: #fff;
+  color: #71364b;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.admin-section input:focus,
+.admin-section textarea:focus,
+.admin-section select:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px #d66d9120;
+  outline: none;
+}
+
+.admin-section textarea {
+  min-height: 85px;
+  resize: vertical;
+  line-height: 1.9;
+}
+
+.admin-section button {
+  font-family: inherit;
+}
+
+.admin-section .main-btn {
+  margin-top: 5px;
+}
+
+.admin-section .soft-btn,
+.admin-section .danger-btn {
+  padding: 9px 15px;
+  font-size: 12px;
+}
+
+.admin-section .admin-poem-list,
+.admin-section [id$="List"] {
+  display: grid;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.admin-section .admin-poem-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #f2d1dc;
+  border-radius: 13px;
+  background: #fff;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.admin-section .admin-poem-row strong {
+  color: var(--deep);
+}
+
+.admin-section .admin-poem-row small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.admin-section .row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.admin-section .row-actions button {
+  white-space: nowrap;
+}
+
+.admin-section .admin-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-section .admin-options label {
+  margin: 0;
+}
+
+.admin-section input[type="number"] {
+  max-width: 140px;
+}
+
+.admin-section input[type="checkbox"] {
+  accent-color: var(--rose);
+}
+
+.admin-section .check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-section .check-label input {
+  width: auto;
+}
+
+#gardenAdminStatus {
+  display: block;
+  margin-top: 15px;
+  color: var(--deep);
+  font-weight: bold;
+  line-height: 1.8;
+}
+
+/* =====================================
+   وضع الليل
+===================================== */
+
+.night-mode {
+  --ink: #f8e5ed;
+  --deep: #ffc0d5;
+  --muted: #e2b5c6;
+  --paper: #281b2be8;
+  --line: #684257;
+
+  background:
+    radial-gradient(circle at 20% 10%, #59324d, transparent 35%),
+    linear-gradient(145deg, #171323, #302034, #21182b);
+}
+
+.night-mode .panel {
+  background: var(--paper);
+}
+
+.night-mode .flower,
+.night-mode .counter-cell,
+.night-mode .poem-card,
+.night-mode .inline-result,
+.night-mode .letter-display {
+  background: #39283a;
+  border-color: #69465a;
+  color: #ffe5ef;
+}
+
+.night-mode .flower span,
+.night-mode .poem-card p {
+  color: #f3c7d8;
+}
+
+.night-mode .garden-nav a,
+.night-mode .garden-nav button {
+  background: #4a3044;
+  color: #ffe5ef;
+  border-color: #704b61;
+}
+
+.night-mode .section,
+.night-mode .hero {
+  color: var(--ink);
+}
+
+.night-mode .admin-section {
+  background: linear-gradient(145deg, #302033, #39263a);
+  border-color: #684257;
+}
+
+.night-mode .admin-section h3 {
+  color: #ffc0d5;
+}
+
+.night-mode .admin-section label {
+  color: #f3c7d8;
+}
+
+.night-mode .admin-section input:not([type="checkbox"]),
+.night-mode .admin-section textarea,
+.night-mode .admin-section select {
+  background: #241a2a;
+  color: #ffe5ef;
+  border-color: #684257;
+}
+
+.night-mode .admin-section .admin-poem-row {
+  background: #39283a;
+  border-color: #684257;
+  color: #ffe5ef;
+}
+
+.night-mode .admin-section .admin-poem-row strong {
+  color: #ffc0d5;
+}
+
+.night-mode .admin-section .admin-poem-row small {
+  color: #e2b5c6;
+}
+
+.night-mode .admin-divider {
+  border-color: #684257;
+}
+
+/* =====================================
+   الهواتف والشاشات الصغيرة
+===================================== */
+
+@media (max-width: 600px) {
+  main {
+    padding-top: 72px;
+  }
+
+  .flowers-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .flower {
+    min-height: 108px;
+    font-size: 38px;
+  }
+
+  .hero {
+    padding: 35px 15px;
+  }
+
+  .intro {
+    font-size: 16px;
+  }
+
+  .section {
+    padding: 26px 14px;
+  }
+
+  .counter-grid {
+    gap: 6px;
+  }
+
+  .counter-cell {
+    padding: 14px 4px;
+  }
+
+  .counter-cell span {
+    font-size: 11px;
+  }
+
+  .music-btn,
+  .theme-btn {
+    top: 9px;
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .garden-nav {
+    gap: 7px;
+  }
+
+  .garden-nav a,
+  .garden-nav button {
+    font-size: 11px;
+    padding: 9px 10px;
+  }
+
+  .admin-card {
+    padding: 23px 16px;
+  }
+
+  .admin-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-poem-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-section {
+    padding: 14px;
+    margin: 18px 0;
+  }
+
+  .admin-section .admin-poem-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-section .row-actions {
+    width: 100%;
+  }
+
+  .admin-section .row-actions button {
+    flex: 1;
+  }
+
+  .admin-section input[type="number"] {
+    max-width: 100%;
+  }
 }
