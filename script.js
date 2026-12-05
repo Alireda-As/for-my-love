@@ -1,8 +1,8 @@
 "use strict";
 
-// ==========================================
+// ======================================================
 // 1. إعدادات Supabase
-// ==========================================
+// ======================================================
 
 const SUPABASE_URL = "https://sakvqbipmgurqsvokyts.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_r8L3gx1_yPU0S08ZMMqV7w_sM08qVKf";
@@ -13,28 +13,31 @@ const supabaseClient = window.supabase?.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
-// ==========================================
+// ======================================================
 // 2. أدوات عامة
-// ==========================================
+// ======================================================
 
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const toast = (message) => {
+const toast = message => {
   const el = $("toast");
-  if (!el) return;
+  if (!el) {
+    console.log(message);
+    return;
+  }
 
   el.textContent = message;
   el.classList.add("visible");
 
-  window.clearTimeout(toast.timer);
+  clearTimeout(toast.timer);
 
-  toast.timer = window.setTimeout(() => {
+  toast.timer = setTimeout(() => {
     el.classList.remove("visible");
   }, 2800);
 };
 
 function randomItem(items) {
-  if (!items?.length) return "";
+  if (!items || !items.length) return "";
   return items[Math.floor(Math.random() * items.length)];
 }
 
@@ -44,15 +47,18 @@ function makeId(prefix = "item") {
 
 function safeNumber(value, fallback, min, max) {
   const number = Number(value);
+
   if (!Number.isFinite(number)) return fallback;
+
   return Math.min(max, Math.max(min, number));
 }
 
-// ==========================================
+// ======================================================
 // 3. الورود المتساقطة
-// ==========================================
+// ======================================================
 
 const petalsContainer = $("petals");
+
 const flowerSymbols = ["🌸", "🌷", "🌹", "💗", "🌺", "♡"];
 
 if (petalsContainer) {
@@ -62,18 +68,21 @@ if (petalsContainer) {
     petal.className = "petal";
     petal.textContent = randomItem(flowerSymbols);
     petal.style.left = Math.random() * 100 + "%";
-    petal.style.fontSize = (13 + Math.random() * 20) + "px";
-    petal.style.animationDuration = (9 + Math.random() * 13) + "s";
-    petal.style.animationDelay = (-Math.random() * 20) + "s";
-    petal.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+    petal.style.fontSize = 13 + Math.random() * 20 + "px";
+    petal.style.animationDuration = 9 + Math.random() * 13 + "s";
+    petal.style.animationDelay = -Math.random() * 20 + "s";
+    petal.style.setProperty(
+      "--drift",
+      Math.random() * 180 - 90 + "px"
+    );
 
     petalsContainer.appendChild(petal);
   }
 }
 
-// ==========================================
+// ======================================================
 // 4. انفجار الورود والقلوب
-// ==========================================
+// ======================================================
 
 function createFlowerExplosion(count = 24) {
   const symbols = ["🌸", "💗", "🌷", "✨", "🌹", "🦋"];
@@ -85,18 +94,18 @@ function createFlowerExplosion(count = 24) {
     item.textContent = randomItem(symbols);
     item.style.left = Math.random() * 100 + "vw";
     item.style.top = Math.random() * 75 + "vh";
-    item.style.setProperty("--x", (Math.random() * 220 - 110) + "px");
-    item.style.setProperty("--y", (Math.random() * 220 - 110) + "px");
+    item.style.setProperty("--x", Math.random() * 220 - 110 + "px");
+    item.style.setProperty("--y", Math.random() * 220 - 110 + "px");
 
     document.body.appendChild(item);
 
-    window.setTimeout(() => item.remove(), 1900);
+    setTimeout(() => item.remove(), 1900);
   }
 }
 
-// ==========================================
+// ======================================================
 // 5. الموسيقى
-// ==========================================
+// ======================================================
 
 let audioContext = null;
 let isPlaying = false;
@@ -137,7 +146,7 @@ async function startMusic(silentFailure = false) {
       window.AudioContext || window.webkitAudioContext;
 
     if (!AudioContextClass) {
-      if (!silentFailure) toast("متصفحك لا يدعم تشغيل النغمات.");
+      if (!silentFailure) toast("متصفحك لا يدعم تشغيل الموسيقى.");
       return;
     }
 
@@ -156,7 +165,7 @@ async function startMusic(silentFailure = false) {
       $("musicBtn").textContent = "Ⅱ إيقاف الموسيقى";
     }
 
-    musicTimer = window.setInterval(() => {
+    musicTimer = setInterval(() => {
       if (audioContext?.state !== "running") return;
 
       const now = audioContext.currentTime;
@@ -171,7 +180,7 @@ async function startMusic(silentFailure = false) {
     }, 650);
 
   } catch (error) {
-    console.warn("Music autoplay was blocked:", error);
+    console.warn("Music could not start:", error);
 
     if (!silentFailure) {
       toast("اضغطي على زر الموسيقى لتشغيلها.");
@@ -183,10 +192,9 @@ function stopMusic() {
   isPlaying = false;
 
   if (musicTimer) {
-    window.clearInterval(musicTimer);
+    clearInterval(musicTimer);
+    musicTimer = null;
   }
-
-  musicTimer = null;
 
   if ($("musicBtn")) {
     $("musicBtn").textContent = "♫ تشغيل الموسيقى";
@@ -207,11 +215,12 @@ $("enterBtn")?.addEventListener("click", () => {
   startMusic();
 });
 
-// محاولة التشغيل عند فتح الموقع.
-// إذا منع المتصفح التشغيل، ننتظر أول تفاعل مناسب من الزائرة.
+// محاولة تشغيل الموسيقى عند فتح الموقع.
+// المتصفح قد يمنع التشغيل قبل أول تفاعل من الزائرة.
+
 startMusic(true);
 
-document.addEventListener("pointerdown", (event) => {
+document.addEventListener("pointerdown", event => {
   if (musicStartedByUser || isPlaying) return;
 
   if (event.target.closest("#musicBtn, #enterBtn")) return;
@@ -225,9 +234,9 @@ document.addEventListener("keydown", () => {
   }
 }, { once: true });
 
-// ==========================================
+// ======================================================
 // 6. عداد الحب
-// ==========================================
+// ======================================================
 
 const loveStart = new Date("2026-05-18T00:00:00+03:00").getTime();
 
@@ -235,6 +244,7 @@ function updateLoveCounter() {
   const elapsed = Math.max(0, Date.now() - loveStart);
 
   const totalSeconds = Math.floor(elapsed / 1000);
+
   const days = Math.floor(totalSeconds / 86400);
   const hours = Math.floor((totalSeconds % 86400) / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -247,11 +257,11 @@ function updateLoveCounter() {
 }
 
 updateLoveCounter();
-window.setInterval(updateLoveCounter, 1000);
+setInterval(updateLoveCounter, 1000);
 
-// ==========================================
+// ======================================================
 // 7. وضع الليل والنهار
-// ==========================================
+// ======================================================
 
 $("themeBtn")?.addEventListener("click", () => {
   document.body.classList.toggle("night-mode");
@@ -262,11 +272,11 @@ $("themeBtn")?.addEventListener("click", () => {
       : "🌙 ليل / نهار";
 });
 
-// ==========================================
+// ======================================================
 // 8. إعدادات الحديقة الافتراضية
-// ==========================================
+// ======================================================
 
-// نقرأ الورود الأصلية من HTML حتى لا نخسر أسماءها أو رسائلها.
+// قراءة الورود الأصلية من HTML للمحافظة على أسمائها ورسائلها.
 
 const originalFlowerElements = [
   ...document.querySelectorAll("#flowersGrid .flower:not(.extra-flower)")
@@ -275,13 +285,10 @@ const originalFlowerElements = [
 const defaultFlowers = originalFlowerElements.map((element, index) => {
   const nameElement = element.querySelector("span");
 
-  const icon = element.childNodes[0]?.textContent?.trim() || "🌹";
-  const name = nameElement?.textContent?.trim() || `زهرة ${index + 1}`;
-
   return {
     id: `flower-${index}`,
-    icon,
-    name,
+    icon: element.childNodes[0]?.textContent?.trim() || "🌹",
+    name: nameElement?.textContent?.trim() || `زهرة ${index + 1}`,
     message: element.dataset.message || "هذه الزهرة تحمل لكِ رسالة حب ♡"
   };
 });
@@ -322,12 +329,15 @@ const defaultSettings = {
 
 let gardenSettings = JSON.parse(JSON.stringify(defaultSettings));
 
-// ==========================================
-// 9. تحميل وحفظ إعدادات الحديقة
-// ==========================================
+// ======================================================
+// 9. المستخدم وإعدادات الحديقة
+// ======================================================
+
+let currentUser = null;
 
 async function loadGardenSettings() {
   if (!supabaseClient) {
+    console.error("Supabase is not initialized.");
     renderFlowers();
     updateSecretDisplay();
     return;
@@ -384,6 +394,11 @@ async function saveGardenSettings() {
     return false;
   }
 
+  if (!supabaseClient) {
+    toast("تعذّر الاتصال بقاعدة البيانات.");
+    return false;
+  }
+
   const payload = {
     id: "main",
     settings: gardenSettings,
@@ -396,32 +411,36 @@ async function saveGardenSettings() {
 
   if (error) {
     console.error("Garden settings saving error:", error);
-    toast("تعذّر حفظ التغييرات. تحقق من صلاحيات Supabase.");
+    toast("تعذّر حفظ التغييرات. تحقق من جدول garden_settings وصلاحياته.");
     return false;
   }
 
   return true;
 }
 
-// ==========================================
-// 10. القلوب المخفية والزهور
-// ==========================================
+// ======================================================
+// 10. القلوب المخفية
+// ======================================================
 
 let foundHearts = Number(localStorage.getItem("gardenFoundHearts") || 0);
 
-const foundFlowerIds = new Set(
+let foundFlowerIds = new Set(
   JSON.parse(localStorage.getItem("gardenFoundFlowerIds") || "[]")
 );
 
 // نقل بيانات الإصدارات القديمة إلى نظام المعرفات الجديد.
-const oldFoundIndexes = JSON.parse(
-  localStorage.getItem("gardenFoundFlowerIndexes") || "[]"
-);
 
-oldFoundIndexes.forEach(index => {
-  const id = `flower-${index}`;
-  foundFlowerIds.add(id);
-});
+try {
+  const oldFoundIndexes = JSON.parse(
+    localStorage.getItem("gardenFoundFlowerIndexes") || "[]"
+  );
+
+  oldFoundIndexes.forEach(index => {
+    foundFlowerIds.add(`flower-${index}`);
+  });
+} catch (error) {
+  console.warn("Old flower data could not be read:", error);
+}
 
 function updateHeartCount() {
   if ($("heartCount")) {
@@ -454,36 +473,28 @@ function updateSecretDisplay() {
       "hidden",
       foundHearts < required
     );
-  }
 
-  const secretContent = $("secretMessage");
-
-  if (secretContent) {
-    const messageElement = secretContent.querySelector("p, .secret-content");
+    const messageElement = $("secretMessage").querySelector("p, .secret-content");
 
     if (messageElement) {
       messageElement.textContent = gardenSettings.secret.message;
-    } else {
-      const textNode = [...secretContent.childNodes].find(
-        node => node.nodeType === Node.TEXT_NODE && node.textContent.trim()
-      );
-
-      if (textNode) {
-        textNode.textContent = gardenSettings.secret.message;
-      }
     }
   }
 }
+
+// ======================================================
+// 11. عرض الورود في الحديقة
+// ======================================================
+
+let extraFlowers = Number(localStorage.getItem("gardenExtraFlowers") || 0);
 
 function renderFlowers() {
   const grid = $("flowersGrid");
   if (!grid) return;
 
-  grid.querySelectorAll(".flower:not(.extra-flower)").forEach(
-    element => element.remove()
-  );
+  grid.querySelectorAll(".managed-flower").forEach(element => element.remove());
 
-  gardenSettings.flowers.forEach((flower, index) => {
+  gardenSettings.flowers.forEach(flower => {
     const button = document.createElement("button");
 
     button.type = "button";
@@ -520,10 +531,7 @@ function renderFlowers() {
         if (foundHearts < gardenSettings.secret.requiredHearts) {
           foundHearts++;
 
-          localStorage.setItem(
-            "gardenFoundHearts",
-            String(foundHearts)
-          );
+          localStorage.setItem("gardenFoundHearts", String(foundHearts));
 
           updateHeartCount();
           toast("وجدتِ قلباً مخفياً! 💗");
@@ -544,11 +552,58 @@ function renderFlowers() {
   }
 }
 
+// ======================================================
+// 12. الورود الإضافية القديمة
+// ======================================================
+
+function renderExtraFlowers() {
+  const grid = $("flowersGrid");
+  if (!grid) return;
+
+  grid.querySelectorAll(".extra-flower").forEach(element => element.remove());
+
+  const extraNames = ["وردة إضافية", "زهرة جميلة", "وردة حب"];
+
+  for (let i = 0; i < extraFlowers; i++) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "flower extra-flower";
+    button.innerHTML = `🌷 <span>${extraNames[i % extraNames.length]}</span>`;
+
+    button.addEventListener("click", () => {
+      if ($("flowerResult")) {
+        $("flowerResult").textContent = "حتى هذه الزهرة تذكّركِ بمدى محبتكِ ♡";
+      }
+
+      createFlowerExplosion(8);
+    });
+
+    grid.appendChild(button);
+  }
+}
+
+$("growFlowerBtn")?.addEventListener("click", () => {
+  extraFlowers++;
+
+  localStorage.setItem("gardenExtraFlowers", String(extraFlowers));
+
+  renderExtraFlowers();
+
+  if ($("flowerCount")) {
+    $("flowerCount").textContent =
+      gardenSettings.flowers.length + extraFlowers;
+  }
+
+  createFlowerExplosion(12);
+  toast("نمت زهرة جديدة في حديقتكِ 🌷");
+});
+
 updateHeartCount();
 
-// ==========================================
-// 11. إدارة الزهور من لوحة المالك
-// ==========================================
+// ======================================================
+// 13. إدارة الورود من لوحة المالك
+// ======================================================
 
 function renderAdminFlowers() {
   const list = $("adminFlowerList");
@@ -588,7 +643,6 @@ function renderAdminFlowers() {
       $("adminFlowerIcon").value = flower.icon;
       $("adminFlowerName").value = flower.name;
       $("adminFlowerMessage").value = flower.message;
-
       $("adminFlowerName").focus();
     });
 
@@ -600,16 +654,18 @@ function renderAdminFlowers() {
     del.addEventListener("click", async () => {
       if (!confirm(`هل تريد حذف الزهرة «${flower.name}»؟`)) return;
 
+      const oldFlowers = [...gardenSettings.flowers];
+
       gardenSettings.flowers = gardenSettings.flowers.filter(
         item => item.id !== flower.id
       );
 
-      const saved = await saveGardenSettings();
-
-      if (saved) {
+      if (await saveGardenSettings()) {
         renderFlowers();
         renderAdminFlowers();
         toast("تم حذف الزهرة.");
+      } else {
+        gardenSettings.flowers = oldFlowers;
       }
     });
 
@@ -636,6 +692,8 @@ $("flowerAdminForm")?.addEventListener("submit", async event => {
     return;
   }
 
+  const oldFlowers = [...gardenSettings.flowers];
+
   if (id) {
     gardenSettings.flowers = gardenSettings.flowers.map(item =>
       item.id === id ? flower : item
@@ -652,6 +710,8 @@ $("flowerAdminForm")?.addEventListener("submit", async event => {
     renderAdminFlowers();
 
     toast(id ? "تم تعديل الزهرة ♡" : "أُضيفت زهرة جديدة 🌹");
+  } else {
+    gardenSettings.flowers = oldFlowers;
   }
 });
 
@@ -661,150 +721,589 @@ $("resetFlowerForm")?.addEventListener("click", () => {
 });
 
 // ==========================================
-// 12. إدارة الرسائل من لوحة المالك
+// 14. عرض الرسائل في لوحة المالك
 // ==========================================
 
-function renderAdminLetters() {
-  const list = $("adminMessageList");
-  if (!list) return;
+function renderAdminMessages() {
+    const list = $("adminMessageList");
+    if (!list) return;
 
-  list.replaceChildren();
+    list.innerHTML = "";
 
-  if (!gardenSettings.letters.length) {
-    list.textContent = "لا توجد رسائل حالياً.";
-    return;
-  }
+    const messages = gardenSettings.letters || [];
 
-  gardenSettings.letters.forEach((message, index) => {
-    const row = document.createElement("div");
-    row.className = "admin-poem-row";
+    if (messages.length === 0) {
+        list.innerHTML = "<p>لا توجد رسائل حالياً.</p>";
+        return;
+    }
 
-    const info = document.createElement("div");
-    info.textContent = message;
+    messages.forEach((message, index) => {
+        const item = document.createElement("div");
+        item.className = "admin-item";
 
-    const actions = document.createElement("div");
-    actions.className = "row-actions";
+        const content = document.createElement("p");
+        content.textContent = message;
 
-    const edit = document.createElement("button");
-    edit.type = "button";
-    edit.className = "soft-btn";
-    edit.textContent = "تعديل";
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.textContent = "تعديل";
+        edit.addEventListener("click", () => {
+            $("editMessageId").value = index;
+            $("adminMessageText").value = message;
+            $("adminMessageText").focus();
+        });
 
-    edit.addEventListener("click", () => {
-      $("editMessageId").value = String(index);
-      $("adminMessageText").value = message;
-      $("adminMessageText").focus();
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "danger-btn";
+        del.textContent = "حذف";
+        del.addEventListener("click", async () => {
+            if (!confirm("هل تريد حذف هذه الرسالة؟")) return;
+
+            gardenSettings.letters.splice(index, 1);
+            await saveGardenSettings();
+            renderAdminMessages();
+        });
+
+        item.append(content, edit, del);
+        list.appendChild(item);
     });
-
-    const del = document.createElement("button");
-    del.type = "button";
-    del.className = "danger-btn";
-    del.textContent = "حذف";
-
-    del.addEventListener("click", async () => {
-      if (!confirm("هل تريد حذف هذه الرسالة؟")) return;
-
-      gardenSettings.letters.splice(index, 1);
-
-      if (await saveGardenSettings()) {
-        renderAdminLetters();
-        toast("تم حذف الرسالة.");
-      }
-    });
-
-    actions.append(edit, del);
-    row.append(info, actions);
-    list.appendChild(row);
-  });
 }
 
-$("messageAdminForm")?.addEventListener("submit", async event => {
-  event.preventDefault();
 
-  const id = $("editMessageId").value;
-  const message = $("adminMessageText").value.trim();
+// ==========================================
+// 15. حفظ إعدادات اكتشفي السر
+// ==========================================
 
-  if (!message) {
-    toast("اكتب نص الرسالة أولاً.");
-    return;
-  }
+$("saveSecretSettings")?.addEventListener("click", async () => {
+    const hint = $("adminSecretHint")?.value.trim();
+    const message = $("adminSecretMessage")?.value.trim();
+    const hearts = safeNumber(
+        $("adminRequiredHearts")?.value,
+        3
+    );
 
-  if (id !== "") {
-    gardenSettings.letters[Number(id)] = message;
-  } else {
-    gardenSettings.letters.push(message);
-  }
+    if (!hint || !message) {
+        toast("يرجى ملء جميع الحقول.");
+        return;
+    }
 
-  if (await saveGardenSettings()) {
-    $("messageAdminForm").reset();
-    $("editMessageId").value = "";
+    gardenSettings.secret = {
+        hint,
+        message,
+        requiredHearts: Math.max(0, hearts)
+    };
 
+    updateSecretDisplay();
+
+    const saved = await saveGardenSettings();
+
+    if (saved) {
+        toast("تم حفظ إعدادات السر بنجاح 💗");
+    }
+});
+
+
+// ==========================================
+// 16. إعدادات اليراعات
+// ==========================================
+
+function applyFireflySettings() {
+    const container = $("fireflies");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    const settings = gardenSettings.fireflies || {};
+
+    const count = Math.max(
+        0,
+        Math.min(150, Number(settings.count) || 24)
+    );
+
+    const speed = Math.max(
+        1,
+        Math.min(10, Number(settings.speed) || 3)
+    );
+
+    const glow = Math.max(
+        1,
+        Math.min(30, Number(settings.glow) || 12)
+    );
+
+    for (let i = 0; i < count; i++) {
+        const firefly = document.createElement("span");
+
+        firefly.className = "firefly";
+
+        firefly.style.left = `${Math.random() * 100}%`;
+        firefly.style.top = `${Math.random() * 100}%`;
+
+        firefly.style.animationDuration =
+            `${Math.max(1, 12 / speed)}s`;
+
+        firefly.style.animationDelay =
+            `${Math.random() * 5}s`;
+
+        firefly.style.boxShadow =
+            `0 0 ${glow}px ${Math.max(2, glow / 2)}px #fff1a8`;
+
+        container.appendChild(firefly);
+    }
+}
+
+$("saveFireflySettings")?.addEventListener("click", async () => {
+    gardenSettings.fireflies = {
+        count: safeNumber($("adminFireflyCount")?.value, 24),
+        speed: safeNumber($("adminFireflySpeed")?.value, 3),
+        glow: safeNumber($("adminFireflyGlow")?.value, 12)
+    };
+
+    gardenSettings.fireflies.count = Math.max(
+        0,
+        Math.min(150, gardenSettings.fireflies.count)
+    );
+
+    gardenSettings.fireflies.speed = Math.max(
+        1,
+        Math.min(10, gardenSettings.fireflies.speed)
+    );
+
+    gardenSettings.fireflies.glow = Math.max(
+        1,
+        Math.min(30, gardenSettings.fireflies.glow)
+    );
+
+    applyFireflySettings();
+
+    const saved = await saveGardenSettings();
+
+    if (saved) {
+        toast("تم تحديث اليراعات ✨");
+    }
+});
+
+
+// ==========================================
+// 17. عرض الرسائل والأمنيات في الموقع
+// ==========================================
+
+function showRandomLetter() {
+    const letters = gardenSettings.letters || [];
+
+    if (!letters.length) {
+        toast("لا توجد رسائل حالياً 💌");
+        return;
+    }
+
+    const letter = randomItem(letters);
+
+    const display = $("letterContent") ||
+                   $("letterText") ||
+                   $("letterDisplay");
+
+    if (display) {
+        display.textContent = letter;
+    } else {
+        toast(letter);
+    }
+}
+
+function showRandomWish() {
+    const wishes = gardenSettings.wishes || [];
+
+    if (!wishes.length) {
+        toast("لا توجد أمنيات حالياً 🌷");
+        return;
+    }
+
+    const wish = randomItem(wishes);
+
+    const display = $("wishContent") ||
+                   $("wishText") ||
+                   $("wishDisplay");
+
+    if (display) {
+        display.textContent = wish;
+    } else {
+        toast(wish);
+    }
+}
+
+$("newLetterBtn")?.addEventListener("click", showRandomLetter);
+$("letterBtn")?.addEventListener("click", showRandomLetter);
+
+$("wishBtn")?.addEventListener("click", showRandomWish);
+$("randomWishBtn")?.addEventListener("click", showRandomWish);
+
+
+// ==========================================
+// 18. الزهور الإضافية
+// ==========================================
+
+function renderExtraFlowers() {
+    const grid = $("flowersGrid");
+    if (!grid) return;
+
+    grid.querySelectorAll(".extra-flower").forEach(el => el.remove());
+
+    for (let i = 0; i < extraFlowers; i++) {
+        const flower = document.createElement("div");
+
+        flower.className = "flower extra-flower";
+        flower.textContent = randomItem([
+            "🌹", "🌷", "🌸", "🌺", "🌻"
+        ]);
+
+        grid.appendChild(flower);
+    }
+}
+
+$("growFlowerBtn")?.addEventListener("click", () => {
+    extraFlowers++;
+
+    localStorage.setItem(
+        "gardenExtraFlowers",
+        String(extraFlowers)
+    );
+
+    renderExtraFlowers();
+
+    toast("نمت وردة جديدة في حديقتنا 🌷");
+});
+
+
+// ==========================================
+// 19. نافورة الأشعار
+// ==========================================
+
+let poems = [];
+let currentPoemIndex = 0;
+
+async function loadPublishedPoems() {
+    const { data, error } = await supabaseClient
+        .from("poems")
+        .select("id, title, content, sort_order")
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true });
+
+    if (error) {
+        console.error("خطأ تحميل الأشعار:", error);
+        return;
+    }
+
+    poems = data || [];
+    currentPoemIndex = 0;
+
+    renderPoem();
+}
+
+function renderPoem() {
+    const title = $("poemTitle");
+    const content = $("poemContent");
+
+    if (!poems.length) {
+        if (title) title.textContent = "نافورة الأشعار";
+        if (content) content.textContent = "ستظهر هنا كلمات جميلة قريباً 💗";
+        return;
+    }
+
+    const poem = poems[currentPoemIndex];
+
+    if (title) title.textContent = poem.title || "قصيدة حب";
+    if (content) content.textContent = poem.content || "";
+}
+
+$("nextPoemBtn")?.addEventListener("click", () => {
+    if (!poems.length) return;
+
+    currentPoemIndex =
+        (currentPoemIndex + 1) % poems.length;
+
+    renderPoem();
+});
+
+
+// ==========================================
+// 20. إدارة الأشعار من لوحة المالك
+// ==========================================
+
+async function loadAdminPoems() {
+    const list = $("adminPoemList");
+    if (!list) return;
+
+    const { data, error } = await supabaseClient
+        .from("poems")
+        .select("*")
+        .order("sort_order", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        toast("تعذّر تحميل الأشعار.");
+        return;
+    }
+
+    list.innerHTML = "";
+
+    (data || []).forEach(poem => {
+        const item = document.createElement("div");
+        item.className = "admin-item";
+
+        const heading = document.createElement("h4");
+        heading.textContent = poem.title;
+
+        const content = document.createElement("p");
+        content.textContent = poem.content;
+
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.textContent = "تعديل";
+
+        edit.addEventListener("click", () => {
+            $("poemId").value = poem.id;
+            $("poemTitleInput").value = poem.title || "";
+            $("poemContentInput").value = poem.content || "";
+
+            if ($("poemPublished")) {
+                $("poemPublished").checked = !!poem.is_published;
+            }
+        });
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "danger-btn";
+        del.textContent = "حذف";
+
+        del.addEventListener("click", async () => {
+            if (!confirm("هل تريد حذف هذه القصيدة؟")) return;
+
+            const { error } = await supabaseClient
+                .from("poems")
+                .delete()
+                .eq("id", poem.id);
+
+            if (error) {
+                toast("تعذّر حذف القصيدة.");
+                return;
+            }
+
+            await loadAdminPoems();
+            await loadPublishedPoems();
+
+            toast("تم حذف القصيدة.");
+        });
+
+        item.append(heading, content, edit, del);
+        list.appendChild(item);
+    });
+}
+
+$("poemForm")?.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!currentUser || currentUser.id !== ADMIN_UID) {
+        toast("هذه العملية مخصصة للمالك فقط.");
+        return;
+    }
+
+    const id = $("poemId")?.value;
+    const title = $("poemTitleInput")?.value.trim();
+    const content = $("poemContentInput")?.value.trim();
+    const published = $("poemPublished")?.checked ?? true;
+
+    if (!title || !content) {
+        toast("يرجى كتابة عنوان القصيدة ومحتواها.");
+        return;
+    }
+
+    const poemData = {
+        title,
+        content,
+        is_published: published,
+        updated_at: new Date().toISOString()
+    };
+
+    let result;
+
+    if (id) {
+        result = await supabaseClient
+            .from("poems")
+            .update(poemData)
+            .eq("id", id);
+    } else {
+        result = await supabaseClient
+            .from("poems")
+            .insert([{
+                ...poemData,
+                sort_order: poems.length
+            }]);
+    }
+
+    if (result.error) {
+        console.error(result.error);
+        toast("حدث خطأ أثناء حفظ القصيدة.");
+        return;
+    }
+
+    $("poemForm").reset();
+
+    if ($("poemId")) $("poemId").value = "";
+
+    await loadAdminPoems();
+    await loadPublishedPoems();
+
+    toast("تم حفظ القصيدة بنجاح 💗");
+});
+
+
+// ==========================================
+// 21. تسجيل الدخول والخروج ولوحة المالك
+// ==========================================
+
+
+function setAdminStatus(message) {
+    const status = $("gardenAdminStatus");
+    if (status) status.textContent = message;
+}
+
+async function openAdminPanel() {
+    if (!currentUser || currentUser.id !== ADMIN_UID) {
+        toast("ليس لديك صلاحية الدخول.");
+        return;
+    }
+
+    $("adminSecretHint").value =
+        gardenSettings.secret?.hint || "";
+
+    $("adminSecretMessage").value =
+        gardenSettings.secret?.message || "";
+
+    $("adminRequiredHearts").value =
+        gardenSettings.secret?.requiredHearts ?? 3;
+
+    $("adminFireflyCount").value =
+        gardenSettings.fireflies?.count ?? 24;
+
+    $("adminFireflySpeed").value =
+        gardenSettings.fireflies?.speed ?? 3;
+
+    $("adminFireflyGlow").value =
+        gardenSettings.fireflies?.glow ?? 12;
+
+    renderAdminFlowers();
     renderAdminLetters();
-    toast(id !== "" ? "تم تعديل الرسالة ♡" : "أُضيفت رسالة جديدة ♡");
-  }
-});
+    renderAdminMessages();
+    renderAdminWishes();
 
-$("resetMessageForm")?.addEventListener("click", () => {
-  $("messageAdminForm")?.reset();
-  if ($("editMessageId")) $("editMessageId").value = "";
-});
+    await loadAdminPoems();
 
-// ==========================================
-// 13. إدارة الأمنيات
-// ==========================================
+    const dialog = $("adminDialog");
 
-function renderAdminWishes() {
-  const list = $("adminWishList");
-  if (!list) return;
+    if (dialog?.showModal) {
+        dialog.showModal();
+    } else if (dialog) {
+        dialog.style.display = "block";
+    }
 
-  list.replaceChildren();
-
-  if (!gardenSettings.wishes.length) {
-    list.textContent = "لا توجد أمنيات حالياً.";
-    return;
-  }
-
-  gardenSettings.wishes.forEach((wish, index) => {
-    const row = document.createElement("div");
-    row.className = "admin-poem-row";
-
-    const info = document.createElement("div");
-    info.textContent = wish;
-
-    const actions = document.createElement("div");
-    actions.className = "row-actions";
-
-    const edit = document.createElement("button");
-    edit.type = "button";
-    edit.className = "soft-btn";
-    edit.textContent = "تعديل";
-
-    edit.addEventListener("click", () => {
-      $("editWishId").value = String(index);
-      $("adminWishText").value = wish;
-      $("adminWishText").focus();
-    });
-
-    const del = document.createElement("button");
-    del.type = "button";
-    del.className = "danger-btn"
-    del.textContent = "حذف";
-
-del.addEventListener("click", async () => {
-  if (!window.confirm("هل تريد حذف هذه الأمنية؟")) return;
-
-  gardenSettings.wishes.splice(index, 1);
-
-  if (typeof saveGardenSettings === "function") {
-    await saveGardenSettings();
-  }
-
-  renderAdminWishes();
-  toast("تم حذف الأمنية بنجاح ♡");
-});
-
-actions.append(edit, del);
-row.append(info, actions);
-list.appendChild(row);
-});
+    setAdminStatus("تم تسجيل الدخول بصلاحية المالك.");
 }
+
+$("adminOpenBtn")?.addEventListener("click", async () => {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) {
+        toast("تعذّر التحقق من تسجيل الدخول.");
+        return;
+    }
+
+    currentUser = data.session?.user || null;
+
+    if (currentUser?.id === ADMIN_UID) {
+        await openAdminPanel();
+    } else {
+        $("loginDialog")?.showModal?.();
+    }
+});
+
+$("adminLoginForm")?.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = $("adminEmail")?.value.trim();
+    const password = $("adminPassword")?.value;
+
+    if (!email || !password) {
+        toast("أدخل البريد الإلكتروني وكلمة المرور.");
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth
+        .signInWithPassword({ email, password });
+
+    if (error) {
+        toast("بيانات تسجيل الدخول غير صحيحة.");
+        return;
+    }
+
+    if (data.user.id !== ADMIN_UID) {
+        await supabaseClient.auth.signOut();
+        toast("هذا الحساب ليس حساب المالك.");
+        return;
+    }
+
+    currentUser = data.user;
+
+    $("loginDialog")?.close?.();
+
+    await openAdminPanel();
+
+    toast("أهلاً بمالك الحديقة 💗");
+});
+
+$("adminLogoutBtn")?.addEventListener("click", async () => {
+    await supabaseClient.auth.signOut();
+
+    currentUser = null;
+
+    $("adminDialog")?.close?.();
+
+    toast("تم تسجيل الخروج.");
+});
+
+
+// ==========================================
+// 22. تهيئة الموقع وتشغيل الوظائف
+// ==========================================
+
+async function initializeGarden() {
+    try {
+        const { data } = await supabaseClient.auth.getSession();
+
+        currentUser = data.session?.user || null;
+
+        await loadGardenSettings();
+
+        renderFlowers();
+        renderExtraFlowers();
+        applyFireflySettings();
+
+        await loadPublishedPoems();
+
+        updateSecretDisplay();
+
+        renderAdminMessages();
+
+        console.log("🌸 تم تشغيل الحديقة الرومانسية بنجاح.");
+    } catch (error) {
+        console.error("خطأ في تهيئة الموقع:", error);
+        toast("حدث خطأ أثناء تشغيل الحديقة.");
+    }
+}
+
+document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", () => {
+        const dialog = button.closest("dialog");
+        dialog?.close();
+    });
+});
+
+initializeGarden();
